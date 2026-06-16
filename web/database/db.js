@@ -1,26 +1,20 @@
-import pkg from "@prisma/client";
-const { PrismaClient } = pkg;
+import { readFileSync, writeFileSync, existsSync } from "fs";
+import { join } from "path";
+import { fileURLToPath } from "url";
 
-const prisma = new PrismaClient();
+const __dirname = fileURLToPath(new URL(".", import.meta.url));
+const DB_PATH = join(__dirname, "data.json");
 
-export async function initDB() {
-  await prisma.$executeRawUnsafe(`
-    CREATE TABLE IF NOT EXISTS bundles (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      shop TEXT NOT NULL,
-      name TEXT NOT NULL,
-      status TEXT DEFAULT 'Draft',
-      bundle_type TEXT DEFAULT 'Free gift',
-      main_product_id TEXT,
-      main_product_title TEXT,
-      main_product_price REAL,
-      main_product_original_price REAL,
-      main_product_image TEXT,
-      show_free_shipping INTEGER DEFAULT 0,
-      created_at TEXT DEFAULT (datetime('now')),
-      updated_at TEXT DEFAULT (datetime('now'))
-    )
-  `);
+function readDB() {
+  if (!existsSync(DB_PATH)) {
+    writeFileSync(DB_PATH, JSON.stringify({ bundles: [], addons: [], analytics: [] }));
+  }
+  return JSON.parse(readFileSync(DB_PATH, "utf8"));
 }
 
-export default prisma;
+function writeDB(data) {
+  writeFileSync(DB_PATH, JSON.stringify(data, null, 2));
+}
+
+export { readDB, writeDB };
+export default { readDB, writeDB };
