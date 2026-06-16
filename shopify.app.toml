@@ -1,6 +1,6 @@
 name = "Bundle Upsell Manager"
 client_id = "YOUR_SHOPIFY_API_KEY"
-application_url = "https://your-app-url.com"
+application_url = "bundle-app-backend-production.up.railway.app"
 embedded = true
 
 [access_scopes]
@@ -8,7 +8,7 @@ scopes = "read_products,write_products,read_orders,write_orders,read_checkouts,w
 
 [auth]
 redirect_urls = [
-  "https://your-app-url.com/api/auth/callback"
+  "bundle-app-backend-production.up.railway.app/api/auth/callback"
 ]
 
 [webhooks]
