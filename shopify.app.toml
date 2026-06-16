@@ -1,0 +1,22 @@
+name = "Bundle Upsell Manager"
+client_id = "YOUR_SHOPIFY_API_KEY"
+application_url = "https://your-app-url.com"
+embedded = true
+
+[access_scopes]
+scopes = "read_products,write_products,read_orders,write_orders,read_checkouts,write_checkouts"
+
+[auth]
+redirect_urls = [
+  "https://your-app-url.com/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2024-01"
+
+  [[webhooks.subscriptions]]
+  topics = ["orders/create", "orders/updated"]
+  uri = "/api/webhooks"
+
+[pos]
+embedded = false
